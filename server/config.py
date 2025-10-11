@@ -31,9 +31,22 @@ class Settings(BaseSettings):
     
     geocoder_base_url: str = "https://photon.komoot.io"
     
-    # City Configuration
+        # City Configuration
     city_name: str = "bengaluru"
-    city_bbox: str = "77.4,12.8,77.8,13.2"  # West,South,East,North
+    city_bbox: str = "77.3,12.7,77.9,13.2"
+    
+    # Processing Configuration
+    min_passes: int = 5
+    stale_hours: int = 24
+    k_min_passes: int = 3
+    
+    # Feature Flags
+    heads_up_enabled: bool = True
+    tiles_enabled: bool = False
+    diagnostic_raw_upload: bool = False
+    
+    # Environment
+    environment: str = "development"
     
     # Data Quality Thresholds
     min_passes: int = 5

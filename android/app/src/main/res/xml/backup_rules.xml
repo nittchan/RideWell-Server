@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Exclude auth tokens and sensitive data from backup -->
+    <exclude domain="sharedpref" path="ridewell_prefs.xml" />
+    <exclude domain="database" path="ridewell_cache.db" />
+</full-backup-content>

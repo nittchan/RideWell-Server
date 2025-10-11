@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RideWell Brand Colors -->
+    <color name="ridewell_primary">#1976D2</color>
+    <color name="ridewell_primary_container">#D1E4FF</color>
+    <color name="ridewell_on_primary_container">#001D36</color>
+    
+    <color name="ridewell_secondary">#43A047</color>
+    <color name="ridewell_secondary_container">#C8E6C9</color>
+    <color name="ridewell_on_secondary_container">#1B5E20</color>
+    
+    <color name="ridewell_tertiary">#FF9800</color>
+    <color name="ridewell_error">#F44336</color>
+    
+    <!-- Comfort Score Colors -->
+    <color name="comfort_excellent">#4CAF50</color>
+    <color name="comfort_good">#8BC34A</color>
+    <color name="comfort_fair">#FFEB3B</color>
+    <color name="comfort_poor">#FF9800</color>
+    <color name="comfort_terrible">#F44336</color>
+    
+    <!-- Surface and background colors -->
+    <color name="ridewell_surface">#FFFBFE</color>
+    <color name="ridewell_on_surface">#1C1B1F</color>
+    <color name="ridewell_surface_variant">#E7E0EC</color>
+    <color name="ridewell_on_surface_variant">#49454F</color>
+    
+    <!-- Material Design defaults -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

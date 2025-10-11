@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.RideWellBLR" parent="Theme.AppCompat.Light">
+        <!-- Customize your light theme here. -->
+        <item name="colorPrimary">@color/ridewell_primary</item>
+        <item name="colorPrimaryDark">@color/ridewell_primary</item>
+        <item name="colorAccent">@color/ridewell_secondary</item>
+        <item name="android:statusBarColor">@color/ridewell_primary</item>
+    </style>
+</resources>

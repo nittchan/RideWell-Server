@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RideWell BLR</string>
+    
+    <!-- Route Planning -->
+    <string name="route_planner_title">Route Planner</string>
+    <string name="from_location_hint">Enter starting location</string>
+    <string name="to_location_hint">Enter destination</string>
+    <string name="plan_route_button">Plan Route</string>
+    <string name="swap_locations">Swap locations</string>
+    
+    <!-- Vehicle Types -->
+    <string name="vehicle_car">Car</string>
+    <string name="vehicle_bike">Bike</string>
+    
+    <!-- Route Results -->
+    <string name="route_summary">Route Summary</string>
+    <string name="distance_label">Distance</string>
+    <string name="duration_label">Duration</string>
+    <string name="rough_segments_label">Rough Segments</string>
+    <string name="comfort_score_label">Comfort Score</string>
+    
+    <!-- Comfort Levels -->
+    <string name="comfort_excellent">Excellent</string>
+    <string name="comfort_good">Good</string>
+    <string name="comfort_fair">Fair</string>
+    <string name="comfort_poor">Poor</string>
+    <string name="comfort_terrible">Terrible</string>
+    
+    <!-- Error Messages -->
+    <string name="error_network">Network error. Please check your connection.</string>
+    <string name="error_location_not_found">Location not found</string>
+    <string name="error_route_planning_failed">Route planning failed</string>
+    <string name="error_both_locations_required">Please enter both start and destination locations</string>
+    
+    <!-- General -->
+    <string name="loading">Loading...</string>
+    <string name="retry">Retry</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    
+    <!-- Permissions -->
+    <string name="permission_location_title">Location Permission Required</string>
+    <string name="permission_location_message">RideWell needs location access to provide route planning and road quality detection.</string>
+    <string name="permission_sensors_title">Sensor Permission Required</string>
+    <string name="permission_sensors_message">RideWell needs access to motion sensors to detect road quality.</string>
+    
+    <!-- Onboarding -->
+    <string name="welcome_title">Welcome to\nRideWell BLR</string>
+    <string name="welcome_subtitle">Plan comfortable routes in Bengaluru based on real road conditions</string>
+    <string name="feature_smart_routes_title">Smart Route Planning</string>
+    <string name="feature_smart_routes_desc">Find the smoothest routes for your vehicle</string>
+    <string name="feature_real_data_title">Real Road Data</string>
+    <string name="feature_real_data_desc">Crowd-sourced comfort scores from real riders</string>
+    <string name="get_started">Get Started</string>
+    <string name="create_account_title">Create Your Account</string>
+    <string name="create_account_subtitle">Choose a username to get started</string>
+    <string name="username_hint">Enter your username</string>
+    <string name="username_helper">Your username will be used for your account identification</string>
+    <string name="choose_vehicle_title">Choose Your Vehicle</string>
+    <string name="choose_vehicle_subtitle">Select your primary mode of transportation for personalized route comfort scoring</string>
+    <string name="vehicle_change_note">You can change this later in settings</string>
+    <string name="privacy_consent_title">Privacy &amp; Consent</string>
+    <string name="privacy_consent_subtitle">Please review and accept our privacy terms</string>
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="privacy_policy_desc">I agree to the collection and processing of my data as described in the privacy policy. This is required to use the app.</string>
+    <string name="data_sharing_title">Data Sharing (Optional)</string>
+    <string name="data_sharing_desc">I consent to sharing anonymized motion data to improve road quality mapping for the community.</string>
+    <string name="complete_setup">Complete Setup</string>
+    <string name="continue_button">Continue</string>
+    <string name="back">Back</string>
+    <string name="setup">Setup</string>
+    
+    <!-- Error Messages for Onboarding -->
+    <string name="error_username_required">Please enter a username</string>
+    <string name="error_privacy_consent_required">Privacy consent is required to use the app</string>
+</resources>

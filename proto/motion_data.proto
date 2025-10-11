@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package motion_data;
+
+// Motion sensor data from a single 3-second window
+message WindowFeature {
+  int64 start_ts_ms = 1;           // Window start timestamp (ms since epoch)
+  int64 end_ts_ms = 2;             // Window end timestamp (ms since epoch)
+  
+  // Motion features
+  float rms_vert = 3;              // RMS vertical acceleration (m/s²)
+  float jerk_rms = 4;              // RMS jerk magnitude (m/s³)
+  float psd_energy_3_15 = 5;       // PSD energy 3-15Hz (normalized)
+  
+  // Speed and location
+  float mean_speed_mps = 6;        // Mean speed during window (m/s)
+  double lat = 7;                  // Latitude (degrees)
+  double lon = 8;                  // Longitude (degrees)
+  
+  // Computed values
+  float rwi = 9;                   // Ride Wellness Index (0-5)
+  string vehicle_class = 10;       // Vehicle class: "car" | "bike"
+  
+  // Optional edge mapping (set by server)
+  string edge_id = 11;
+}
+
+// Raw sensor reading (for debugging/research)
+message SensorReading {
+  int64 timestamp_ms = 1;          // Sample timestamp (ms since epoch)
+  
+  // Linear acceleration (device frame, m/s²)
+  float accel_x = 2;
+  float accel_y = 3; 
+  float accel_z = 4;
+  
+  // Angular velocity (device frame, rad/s)
+  float gyro_x = 5;
+  float gyro_y = 6;
+  float gyro_z = 7;
+  
+  // GPS data
+  double lat = 8;                  // Latitude (degrees)
+  double lon = 9;                  // Longitude (degrees)
+  float speed_mps = 10;            // GPS speed (m/s)
+  float accuracy_m = 11;           // GPS accuracy (meters)
+}
+
+// Upload payload from client
+message UploadChunk {
+  string mode = 1;                 // "WINDOW" | "RAW"  
+  repeated WindowFeature windows = 2;
+  repeated SensorReading raw_readings = 3;
+  
+  // Metadata
+  int32 schema_version = 4;        // Payload format version
+  string device_model = 5;         // Device model string
+  string app_version = 6;          // App version string
+}
+
+// Server response to upload
+message UploadResponse {
+  string status = 1;               // "ok" | "error"
+  string message = 2;              // Human-readable message
+  bool deduped = 3;                // True if request was deduplicated
+  
+  // Processing stats
+  int32 windows_processed = 4;
+  int32 windows_mapped = 5;        // Windows successfully mapped to edges
+  repeated string errors = 6;      // Validation/processing errors
+}

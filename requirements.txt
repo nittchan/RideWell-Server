@@ -36,7 +36,7 @@ ruff==0.8.4
 mypy==1.13.0
 
 # Protobuf
-protobuf==5.28.3
+protobuf==5.29.5
 grpcio-tools==1.68.1
 
 # Geospatial processing

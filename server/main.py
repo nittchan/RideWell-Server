@@ -1,66 +1,122 @@
 """
 RideWell BLR FastAPI Server
-
-Main application entry point with FastAPI setup, middleware, and route mounting.
+Main application entry point with health checks and basic setup.
 """
+import os
+from contextlib import asynccontextmanager
+from typing import AsyncGenerator
 
-from fastapi import FastAPI, Request
+import asyncpg
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
-import time
+import redis.asyncio as redis
 
-from config import Settings
-from api.routes import router
-from database import database, engine
+from database import init_db_pool, close_db_pool, get_db_pool
+from config import settings
+from api.routes import router as api_router
 
-settings = Settings()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    """Startup and shutdown events."""
+    # Startup: Initialize database and Redis connections
+    await init_db_pool(settings.database_url)
+    app.state.redis = await redis.from_url(settings.redis_url)
+    
+    yield
+    
+    # Shutdown: Close connections
+    await close_db_pool()
+    await app.state.redis.close()
+
 
 app = FastAPI(
     title="RideWell BLR API",
-    description="Route Comfort Scoring API for Bengaluru",
+    description="Route comfort scoring API for Bengaluru",
     version="0.1.0",
-    docs_url="/docs" if settings.debug else None,
-    redoc_url="/redoc" if settings.debug else None
+    lifespan=lifespan
 )
+
+# Include API routes
+app.include_router(api_router)
 
 # CORS middleware
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=settings.allowed_origins,
+    allow_origins=["*"],  # Configure properly for production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Request timing middleware
-@app.middleware("http")
-async def add_process_time_header(request: Request, call_next):
-    start_time = time.time()
-    response = await call_next(request)
-    process_time = time.time() - start_time
-    response.headers["X-Process-Time"] = str(process_time)
-    return response
 
-# Include API routes
-app.include_router(router)
+@app.get("/v1/health")
+async def health_check():
+    """Basic health check endpoint."""
+    return {"status": "healthy", "service": "ridewell-api"}
 
-@app.on_event("startup")
-async def startup():
-    await database.connect()
 
-@app.on_event("shutdown") 
-async def shutdown():
-    await database.disconnect()
+@app.get("/v1/health/detailed")
+async def detailed_health_check():
+    """Detailed health check with dependency status."""
+    health_status = {
+        "status": "healthy",
+        "service": "ridewell-api",
+        "version": "0.1.0",
+        "checks": {}
+    }
+    
+    # Check database connection
+    try:
+        pool = get_db_pool()
+        async with pool.acquire() as conn:
+            result = await conn.fetchval("SELECT 1")
+            health_status["checks"]["database"] = "healthy" if result == 1 else "unhealthy"
+    except Exception as e:
+        health_status["checks"]["database"] = f"unhealthy: {str(e)}"
+        health_status["status"] = "unhealthy"
+    
+    # Check Redis connection
+    try:
+        await app.state.redis.ping()
+        health_status["checks"]["redis"] = "healthy"
+    except Exception as e:
+        health_status["checks"]["redis"] = f"unhealthy: {str(e)}"
+        health_status["status"] = "unhealthy"
+    
+    # Check PostGIS extension
+    try:
+        pool = get_db_pool()
+        async with pool.acquire() as conn:
+            result = await conn.fetchval("SELECT PostGIS_Version()")
+            health_status["checks"]["postgis"] = f"healthy: {result}"
+    except Exception as e:
+        health_status["checks"]["postgis"] = f"unhealthy: {str(e)}"
+        health_status["status"] = "unhealthy"
+    
+    if health_status["status"] == "unhealthy":
+        raise HTTPException(status_code=503, detail=health_status)
+    
+    return health_status
+
 
 @app.get("/")
 async def root():
+    """Root endpoint with API information."""
     return {
-        "service": "RideWell BLR API",
+        "message": "RideWell BLR API",
         "version": "0.1.0",
-        "status": "running",
-        "docs": "/docs" if settings.debug else None
+        "docs": "/docs",
+        "health": "/health"
     }
+
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host=settings.host, port=settings.port)
+    uvicorn.run(
+        "main:app",
+        host="0.0.0.0",
+        port=8000,
+        reload=True,
+        log_level="info"
+    )

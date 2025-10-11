@@ -1,51 +1,66 @@
 """
-Configuration management for RideWell BLR server
+Configuration settings for RideWell BLR API
+Uses environment variables with sensible defaults.
 """
+import os
+from typing import Optional
 
 from pydantic_settings import BaseSettings
-from typing import List
 
 
 class Settings(BaseSettings):
+    """Application settings loaded from environment variables."""
+    
     # Database
-    database_url: str = "postgresql+asyncpg://postgres:password@localhost:5432/ridewell_dev"
+    database_url: str = "postgresql://localhost/ridewell_dev"
+    database_pool_min_size: int = 5
+    database_pool_max_size: int = 20
     
     # Redis
     redis_url: str = "redis://localhost:6379/0"
     
-    # JWT
-    jwt_secret: str = "your-super-secret-jwt-key-change-in-production"
+    # JWT Authentication
+    jwt_secret: str = "dev-secret-change-in-production"
     jwt_algorithm: str = "HS256"
-    jwt_access_token_expire_minutes: int = 30
+    jwt_expire_minutes: int = 60
     
-    # External APIs
+    # External Services
     routing_provider: str = "openrouteservice"
     routing_base_url: str = "https://api.openrouteservice.org"
-    routing_api_key: str = ""
+    routing_api_key: Optional[str] = None
+    
     geocoder_base_url: str = "https://photon.komoot.io"
     
-    # City configuration
-    city_bbox: str = "77.4601,12.8339,77.7847,13.1394"
+    # City Configuration
+    city_name: str = "bengaluru"
+    city_bbox: str = "77.4,12.8,77.8,13.2"  # West,South,East,North
     
-    # Data processing
+    # Data Quality Thresholds
     min_passes: int = 5
+    min_devices: int = 2
     stale_hours: int = 24
-    confidence_threshold: int = 3
     
-    # Server
-    host: str = "0.0.0.0"
-    port: int = 8000
-    debug: bool = True
-    
-    # CORS
-    allowed_origins: List[str] = ["http://localhost:3000", "http://localhost:8080"]
-    
-    # Rate limiting
+    # Rate Limiting
     rate_limit_per_minute: int = 60
-    ingest_rate_limit_per_minute: int = 30
-
+    ingest_chunks_per_minute: int = 30
+    
+    # Caching
+    route_cache_ttl: int = 3600  # 1 hour
+    edges_cache_ttl: int = 300   # 5 minutes
+    
+    # Heads-up Navigation
+    heads_up_enabled: bool = True
+    heads_up_distance_m: int = 200
+    heads_up_min_confidence: int = 3
+    
+    # Development/Debug
+    debug: bool = False
+    log_level: str = "INFO"
+    
     class Config:
         env_file = ".env"
+        env_file_encoding = "utf-8"
 
 
+# Global settings instance
 settings = Settings()

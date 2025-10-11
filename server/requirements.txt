@@ -18,6 +18,7 @@ pydantic-settings==2.6.1
 
 # Authentication and security
 python-jose[cryptography]==3.3.0
+PyJWT==2.10.1
 passlib[bcrypt]==1.7.4
 python-multipart==0.0.17
 
@@ -44,3 +45,6 @@ shapely==2.0.6
 
 # Environment and configuration
 python-dotenv==1.0.1
+
+# Note: For complete frozen requirements with all transitive dependencies,
+# see requirements-current.txt (generated with pip freeze)

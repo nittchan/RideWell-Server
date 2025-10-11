@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package route_api;
+
+// Geographic coordinate
+message LatLon {
+  double lat = 1;                  // Latitude (degrees)
+  double lon = 2;                  // Longitude (degrees)
+}
+
+// Route planning request
+message RouteRequest {
+  LatLon from = 1;                 // Origin coordinates
+  LatLon to = 2;                   // Destination coordinates
+  string profile = 3;              // Routing profile: "driving-car" | "cycling-regular"
+  string vehicle_class = 4;        // Vehicle class: "car" | "bike"
+  
+  // Optional preferences
+  bool avoid_tolls = 5;
+  bool avoid_highways = 6;
+  string window = 7;               // Comfort data window: "24h" | "7d" | "30d"
+}
+
+// Route planning response
+message RouteResponse {
+  string route_id = 1;             // Unique route identifier
+  bytes geometry = 2;              // Encoded polyline geometry
+  repeated string edge_ids = 3;    // Ordered list of edge IDs
+  
+  // Route metrics
+  float distance_m = 4;            // Total distance (meters)
+  int32 duration_s = 5;            // Estimated duration (seconds)
+  float rcs = 6;                   // Route Comfort Score (0-5)
+  
+  // Comfort breakdown
+  repeated EdgeComfort edge_comfort = 7;
+  RouteComfortStats comfort_stats = 8;
+}
+
+// Comfort data for a single edge
+message EdgeComfort {
+  string edge_id = 1;              // Edge identifier
+  float rwi = 2;                   // Ride Wellness Index (0-5)
+  int32 passes = 3;                // Number of data collection passes
+  int32 device_count = 4;          // Number of unique devices
+  int64 last_seen_ts = 5;          // Last data timestamp (ms since epoch)
+  float confidence = 6;            // Confidence score (0-1)
+  bool heads_up_eligible = 7;      // Eligible for heads-up alert
+}
+
+// Route-level comfort statistics  
+message RouteComfortStats {
+  float min_rwi = 1;               // Minimum segment RWI
+  float max_rwi = 2;               // Maximum segment RWI
+  float std_rwi = 3;               // Standard deviation of RWI
+  int32 total_segments = 4;        // Total route segments
+  int32 confident_segments = 5;    // Segments with confident data
+  float coverage_ratio = 6;        // Ratio of confident segments
+}
+
+// Batch edge comfort query request
+message EdgeComfortRequest {
+  repeated string edge_ids = 1;    // Edge IDs to query
+  string window = 2;               // Time window: "24h" | "7d" | "30d"
+  string vehicle_class = 3;        // Vehicle class filter
+  
+  // Optional filters
+  int32 min_passes = 4;            // Minimum pass count threshold
+  int32 min_devices = 5;           // Minimum device count threshold
+  int32 max_age_hours = 6;         // Maximum data age (hours)
+}
+
+// Batch edge comfort query response
+message EdgeComfortResponse {
+  repeated EdgeComfort edges = 1;  // Comfort data per edge
+  EdgeComfortStats stats = 2;      // Aggregate statistics
+}
+
+// Edge-level comfort statistics
+message EdgeComfortStats {
+  int32 total_requested = 1;       // Total edges requested
+  int32 total_found = 2;           // Edges with data
+  int32 confident_count = 3;       // Edges meeting confidence threshold
+  float mean_rwi = 4;              // Mean RWI across all edges
+  float coverage_ratio = 5;        // Ratio of found to requested
+}

@@ -31,7 +31,7 @@ celery==5.4.0
 # Development and testing
 pytest==8.3.4
 pytest-asyncio==0.24.0
-black==24.10.0
+black==26.3.1
 ruff==0.8.4
 mypy==1.13.0
 
